@@ -1,0 +1,14 @@
+[project]
+name = "scaler"
+version = "0.1.0"
+description = "OpenEnv environment for Scaler hackathon"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "pydantic",
+  "openai"
+]
+
+[tool.uv]
+package = false
