@@ -1,0 +1,32 @@
+# OpenEnv manifest for the IT Ticket Triage environment.
+
+env_name: it-ticket-triage-env
+env_display_name: "IT Ticket Triage Gym"
+env_description: >
+  An OpenEnv-compliant RL environment where agents learn to prioritize, route,
+  and respond to real-world IT support tickets with dense rewards.
+version: "0.1.0"
+
+# Python object paths for models
+action_model: my_env.models:TicketAction
+observation_model: my_env.models:TicketObservation
+state_model: my_env.models:EnvState
+
+# FastAPI server configuration
+server:
+  module: my_env.server
+  app: app
+  host: 0.0.0.0
+  port: 8000
+
+# Simple curriculum metadata (easy → medium → hard)
+tasks:
+  - id: easy_password_reset
+    difficulty: easy
+    description: "Handle a simple corporate email password reset request."
+  - id: medium_vpn_issue
+    difficulty: medium
+    description: "Triage a VPN connectivity issue impacting a remote engineer."
+  - id: hard_prod_db_latency
+    difficulty: hard
+    description: "Escalate a production database latency incident impacting customers."
